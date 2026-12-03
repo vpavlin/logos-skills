@@ -113,18 +113,26 @@ if [ "${#LGXS[@]}" -gt 0 ]; then
 JSON
   fi
   # regenerate index.json by scanning EVERY .lgx (all apps stay listed)
-  ( cd "$BASECAMP_REPO" && python3 - "${BASE}/${BASECAMP_PATH}" "$REPO_NAME" <<'PY' > index.json
-import glob, hashlib, json, subprocess, sys, datetime
+  ( cd "$BASECAMP_REPO" && python3 - "${BASE}/${BASECAMP_PATH}" "$REPO_NAME" <<'PY' > .index.json.new && mv .index.json.new index.json   # swapped in whole: clients never see half an index
+import glob, hashlib, json, sys, datetime, tarfile
 base, repo = sys.argv[1], sys.argv[2]; packages = []
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 for lgx in sorted(glob.glob("*.lgx")):
-    try: m = json.loads(subprocess.check_output(["tar","xzOf",lgx,"manifest.json"]))
+    # One pass over the (large) package for the manifest and, if it's signed, its signature (manifest.sig). A signed
+    # package must carry that in its index entry: Basecamp refuses one that doesn't.
+    top = {}
+    try:
+        with tarfile.open(lgx, "r|gz") as t:
+            for x in t:
+                if x.name in ("manifest.json", "manifest.sig"): top[x.name] = json.load(t.extractfile(x))
+        m = top["manifest.json"]
     except Exception as e: print(f"skip {lgx}: {e}", file=sys.stderr); continue
     data = open(lgx,"rb").read()
+    sig = {"signature": top["manifest.sig"]} if "manifest.sig" in top else {}
     packages.append({"name": m["name"], "versions": [{
         "releasedAt": now, "publisherRef": f"{m['name']}-v{m.get('version','0.0.0')}",
         "url": f"{base}/{lgx}", "size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-        "rootHash": m["hashes"]["root"], "manifest": m}]})
+        "rootHash": m["hashes"]["root"], "manifest": m, **sig}]})
 json.dump({"schemaVersion":2,"repositoryName":repo,"generatedAt":now,"packages":packages}, sys.stdout, indent=2); print()
 PY
   )

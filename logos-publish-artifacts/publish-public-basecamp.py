@@ -48,6 +48,11 @@ for n in NAMES:
     path = f"{SP}/lgx/{n}-{ver}.lgx"; open(path, "wb").write(data)
     tag = f"{n}-v{ver}"
     base = {k: e[k] for k in ("size", "sha256", "rootHash", "manifest")}
+    # the package's own signature (manifest.sig), or Basecamp refuses a signed package
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        sig = json.load(t.extractfile("manifest.sig")) if "manifest.sig" in t.getnames() else None
+    assert sig == e.get("signature"), f"{n}: the LAN index's signature isn't the package's"
+    if sig: base["signature"] = sig
     # icon (catalog only): baked icon.png → sha-named asset on the `index` release
     icon = None
     with tarfile.open(fileobj=io.BytesIO(data)) as t:
