@@ -199,6 +199,7 @@ This is the **canonical index** of the skill set: every skill is listed here, an
 - **The CRDT/fold/HLC/envelope/hub mechanics:** `logos-multiwriter-sync`.
 - **Relay by default; SDS Reliable Channels when a topic opts in (channelCreate/Send, the silent-failure gates):** `logos-reliable-channels`.
 - **Desktop module (mkLogosQmlModule, `.rep`, headless hub, `.lgx`):** `logos-basecamp-module`.
+- **How a Basecamp screen looks and reads (Logos design system, controls, layouts, copy, design review, QML UI lint):** `logos-basecamp-ui`.
 - **Moving an app to Basecamp 0.3.x / builder 0.3.1 / delivery v0.3.0:** `logos-basecamp-0.3-port`.
 - **Headless nodes and two-node test rigs on the 0.3 runtime (`logosctl`):** `logos-headless-logosctl`.
 - **Mobile embed (JNI, config plugin, F-Droid, "phone receives nothing"):** `logos-mobile-app`.
