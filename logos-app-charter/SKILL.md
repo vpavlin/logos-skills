@@ -207,6 +207,7 @@ This is the **canonical index** of the skill set: every skill is listed here, an
 - **Publishing APKs to a Backpack repo (Logos Storage app store; add, publish, verify, F-Droid
   mirror, private repos):** `backpack-publish`.
 - **Attachments, media, log snapshots (Logos Storage):** `logos-storage`.
+- **Chat in another app (chat_module groups for a member list, identity binding):** `logos-chat`.
 - **RLN message budget:** `logos-rln-budget`.
 - **macOS / Linux ARM64 packages (CI build + merge):** `logos-multiplatform-modules`.
 - **"syncs nothing / receives partially" debugging:** `logos-distributed-debugging`.
