@@ -49,6 +49,12 @@ same `chat_module` the Chat app drives**, so
   chat doesn't load and your calls fail as "not reachable". Released `.lgx` files for all five are
   on the `logos-co/logos-modules-release` GitHub releases (the chat repo's own release has no
   assets); the chat flake also re-exports them (`.#delivery_module-lgx`, `.#rln_module-lgx`, …).
+  **Plus `libp2p_module` with delivery 0.4.2:** installing Chat Module from the Basecamp catalog
+  lists it as *optional*, but delivery 0.4.2 won't start without it (`START_NODE failed …
+  libp2p_module is not available`; chat stays "offline"). Install it *(as of 2026-12-18)*.
+- **Basecamp 0.4.x refuses a local `.lgx` that uses a Logos package name but isn't Logos-signed**
+  ("This can't be installed"). Install chat and its dependencies from the catalog; only your own
+  packages go in through *Install Local Package*.
 - **Flake inputs**: take `delivery_module` from chat's own input so the two can't drift:
   ```nix
   chat_module.url = "github:logos-co/logos-chat-module/v0.4.1";
@@ -61,8 +67,8 @@ same `chat_module` the Chat app drives**, so
   another flake doesn't inherit it, so pass it:
   `--option extra-substituters https://cache.nix.logos.co/public --option extra-trusted-public-keys public:zaDAOkd+E3cQyFm9J7qejQYd9HoLJc1SJvnk68hNWeI=`.
 - **Builder version.** You don't have to move your module to the builder chat was built with: a
-  module on builder 0.3.0 called chat 0.4.1 fine under `logosctl` 0.4.0 *(as of 2026-12-18; loading
-  in Basecamp 0.4.2 not yet confirmed)*. Version numbers you'll see: *Testnet v0.4.0* is the
+  module on builder 0.3.0 called chat 0.4.1 fine under `logosctl` 0.4.0 and in Basecamp 0.4.2
+  *(as of 2026-12-18)*. Version numbers you'll see: *Testnet v0.4.0* is the
   network/docs release, Basecamp 0.4.x the app, builder 0.3.x/0.4.x the module SDK. Match the
   builder to the Basecamp your users run when you can.
 
